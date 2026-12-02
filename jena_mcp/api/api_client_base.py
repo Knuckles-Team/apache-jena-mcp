@@ -39,6 +39,14 @@ class ApiClientBase:
         elif username and password:
             self._session.auth = (username, password)
 
+    def __repr__(self) -> str:  # noqa: D105
+        cred = ""
+        if self.token and len(self.token) > 10:
+            cred = f", token={self.token[:6]}****{self.token[-4:]}"
+        elif self.username:
+            cred = f", username={self.username}"
+        return f"<{self.__class__.__name__} base_url={self.base_url!r}{cred}>"
+
     def request(
         self,
         method: str,
@@ -73,6 +81,7 @@ class ApiClientBase:
             headers=req_headers or None,
             params=params,
             data=data,
+            timeout=30,
         )
 
         self.last_etag = response.headers.get("ETag")
