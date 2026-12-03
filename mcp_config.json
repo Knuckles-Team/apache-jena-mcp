@@ -4,16 +4,10 @@
       "command": "uv",
       "args": [
         "run",
-        "jena-mcp"
-      ],
-      "env": {
-        "APACHE_JENA_URL": "http://localhost:3030",
-        "JENATOOL": "True",
-        "JENA_FUSEKI_URL": "http://localhost:3030/ds",
-        "JENA_PASSWORD": "admin",
-        "JENA_URL": "http://localhost:3030",
-        "JENA_USERNAME": "admin"
-      }
+        "jena-mcp",
+        "--env-file",
+        ".env"
+      ]
     }
   }
 }
