@@ -39,7 +39,7 @@ class ApiClientBase:
         elif username and password:
             self._session.auth = (username, password)
 
-    def __repr__(self) -> str:  # noqa: D105
+    def __repr__(self) -> str:
         cred = ""
         if self.token and len(self.token) > 10:
             cred = f", token={self.token[:6]}****{self.token[-4:]}"
